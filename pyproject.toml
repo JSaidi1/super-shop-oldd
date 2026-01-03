@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61.0", "toml"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "super-shop"
+version = "1.0.0"                  # main version
+description = "Super Shop application"
+requires-python = ">=3.10"
+
+# Entry point for CLI
+[project.scripts]
+super-shop = "super_shop.main:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+super_shop = ["__version__.py"]     # include the version file in the package
